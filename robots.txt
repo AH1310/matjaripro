@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://matjari.ah13-ar.com/sitemap.xml
+Host: https://matjari.ah13-ar.com

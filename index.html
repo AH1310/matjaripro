@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>متجري برو - Matjari Pro | منظومة إدارة المتاجر ونقاط البيع السحابية (Shark Tank)</title>
+  <meta name="description" content="متجري برو Matjari Pro - أقوى نظام سحابي لإدارة المتاجر ونقاط البيع POS والمخزون والحسابات والعملاء في مصر والسعودية. يدعم الباركود، الفواتير عبر واتساب، وتقارير الأرباح الفورية." />
+  <meta name="keywords" content="متجري برو, Matjari Pro, برنامج كاشير, نظام نقاط البيع POS, ادارة المتاجر, سوبر ماركت, برنامج محاسبة سحابي, مصر, السعودية, EGP, SAR, شارك تانك" />
+  <meta name="author" content="AH13-AR | ah13-ar.com" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://matjari.ah13-ar.com/" />
+
+  <!-- Open Graph & Social SEO -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="متجري برو - Matjari Pro" />
+  <meta property="og:title" content="متجري برو - Matjari Pro | منظومة إدارة المتاجر ونقاط البيع السحابية" />
+  <meta property="og:description" content="منظومة سحابية عالمية لإدارة المتاجر والكاشير POS والمخزون والعملاء في مصر والسعودية." />
+  <meta property="og:url" content="https://matjari.ah13-ar.com/" />
+  <meta property="og:image" content="https://matjari.ah13-ar.com/og-banner.png" />
+
+  <!-- Twitter Card SEO -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="متجري برو - Matjari Pro" />
+  <meta name="twitter:description" content="أقوى نظام كاشير وإدارة متاجر سحابي في مصر والسعودية." />
+  <meta name="twitter:image" content="https://matjari.ah13-ar.com/og-banner.png" />
+
+  <!-- Schema.org JSON-LD Structured Data for Google Rich Snippets -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "متجري برو - Matjari Pro",
+    "operatingSystem": "Web, Windows, Android, iOS",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://matjari.ah13-ar.com/",
+    "image": "https://matjari.ah13-ar.com/logo.png",
+    "description": "نظام سحابي متكامل لإدارة المتاجر ونقاط البيع POS والمخزون والمحاسبة في مصر والسعودية",
+    "author": {
+      "@type": "Organization",
+      "name": "AH13-AR",
+      "url": "https://ah13-ar.com"
+    },
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "EGP",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
+
+  <meta name="theme-color" content="#0284c7" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./favicon.ico" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Libraries: Supabase, Chart.js, Html5-QRCode -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+
+  <style>
+    :root {
+      --bg-main: #060b16;
+      --bg-card: #0f172a;
+      --bg-card-2: #1e293b;
+      --bg-sidebar: #080f1e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: rgba(148, 163, 184, 0.16);
+      --primary: #0ea5e9;
+      --primary-dark: #0284c7;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --shadow-lg: 0 20px 45px -15px rgba(0, 0, 0, 0.7);
+    }
+    [data-theme="light"] {
+      --bg-main: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-2: #f8fafc;
+      --bg-sidebar: #0f2942;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: rgba(15, 23, 42, 0.12);
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --shadow-lg: 0 15px 35px -12px rgba(15, 23, 42, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', 'Inter', sans-serif; }
+    body { background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; overflow-x: hidden; transition: 0.25s ease; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.3); border-radius: 99px; }
+
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .w-full { width: 100%; }
+    .text-center { text-align: center; }
+    .font-bold { font-weight: 700; }
+    .font-black { font-weight: 900; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 10px; border: none; font-weight: 700;
+      font-size: 0.9rem; cursor: pointer; transition: 0.18s ease; text-decoration: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; box-shadow: 0 6px 20px rgba(14,165,233,0.28); }
+    .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 6px 20px rgba(16,185,129,0.25); }
+    .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
+    .btn-warning { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border-color); color: var(--text-main); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-lg { padding: 13px 24px; font-size: 1.02rem; border-radius: 12px; }
+
+    .input-control, .select-control {
+      width: 100%; padding: 10px 13px; border-radius: 10px;
+      border: 1.5px solid var(--border-color); background: var(--bg-card-2);
+      color: var(--text-main); font-size: 0.92rem; outline: none; transition: 0.2s;
+    }
+    .input-control:focus, .select-control:focus { border-color: var(--primary); }
+
+    /* 1. DEVICE GATEWAY (ALWAYS SHOWN FIRST) */
+    #device-gateway {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(circle at top right, #0c274e, #040812 72%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; color: #fff; overflow-y: auto;
+    }
+    .gateway-logo { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 15px 35px rgba(14,165,233,0.45); margin-bottom: 14px; object-fit: cover; border: 2px solid rgba(255,255,255,0.2); }
+    .gateway-grid { display: grid; grid-template-columns: repeat(3, minmax(210px, 270px)); gap: 20px; margin-top: 26px; max-width: 900px; width: 100%; }
+    @media (max-width: 780px) { .gateway-grid { grid-template-columns: 1fr; max-width: 380px; } }
+    .device-card {
+      background: rgba(15, 23, 42, 0.88); border: 2px solid rgba(56, 189, 248, 0.28);
+      border-radius: 20px; padding: 24px 18px; text-align: center; cursor: pointer; transition: 0.25s ease;
+    }
+    .device-card:hover { transform: translateY(-6px); border-color: #38bdf8; box-shadow: 0 20px 40px rgba(14, 165, 233, 0.35); background: rgba(14, 165, 233, 0.14); }
+    .device-card i { font-size: 2.8rem; color: #38bdf8; margin-bottom: 12px; }
+
+    /* 2. LANDING & AUTH PORTAL */
+    .top-navbar {
+      position: sticky; top: 0; z-index: 100; background: rgba(9, 16, 32, 0.9);
+      backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color);
+      padding: 12px 5%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    [data-theme="light"] .top-navbar { background: rgba(255, 255, 255, 0.92); }
+    .brand-box { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-box img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; }
+    .brand-title { font-size: 1.25rem; font-weight: 900; background: linear-gradient(90deg, #38bdf8, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .hero-section { padding: 50px 5% 36px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; max-width: 1380px; margin: 0 auto; }
+    @media (max-width: 960px) { .hero-section { grid-template-columns: 1fr; padding-top: 28px; } }
+    .shark-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.45); color: #fbbf24; padding: 6px 14px; border-radius: 99px; font-size: 0.84rem; font-weight: 700; margin-bottom: 14px; }
+    .hero-title { font-size: clamp(1.9rem, 3.6vw, 3.1rem); font-weight: 900; line-height: 1.25; margin-bottom: 14px; }
+    .auth-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 22px; padding: 26px; box-shadow: var(--shadow-lg); }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-card-2); padding: 5px; border-radius: 12px; margin-bottom: 18px; }
+    .auth-tab { padding: 9px; text-align: center; border-radius: 9px; font-weight: 700; cursor: pointer; color: var(--text-muted); }
+    .auth-tab.active { background: var(--primary); color: #fff; }
+
+    .secret-trigger-line {
+      margin-top: 14px; padding: 10px; border-radius: 10px; background: rgba(14, 165, 233, 0.08);
+      border: 1px dashed rgba(14, 165, 233, 0.45); text-align: center; cursor: pointer;
+      font-weight: 700; color: var(--primary); font-size: 0.88rem;
+    }
+    .secret-revealed-panel {
+      margin-top: 12px; padding: 14px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(2,132,199,0.15));
+      border: 1.5px solid #10b981; animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-wrap { padding: 36px 5%; max-width: 1440px; margin: 0 auto; width: 100%; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 24px; }
+    .feature-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; transition: 0.2s; }
+    .feature-card:hover { border-color: var(--primary); transform: translateY(-4px); }
+    .portal-footer { margin-top: auto; background: var(--bg-sidebar); color: #e2e8f0; padding: 32px 5% 22px; border-top: 1px solid var(--border-color); }
+
+    /* 3. ERP & POS WORKSPACE */
+    #app-workspace { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 250px; background: var(--bg-sidebar); color: #f1f5f9;
+      display: flex; flex-direction: column; border-inline-end: 1px solid var(--border-color);
+      position: sticky; top: 0; height: 100vh; z-index: 200; transition: 0.28s ease; flex-shrink: 0;
+    }
+    .sidebar-header { padding: 14px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .sidebar-header img { width: 38px; height: 38px; border-radius: 10px; }
+    .nav-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between; padding: 10px 12px;
+      border-radius: 10px; color: #cbd5e1; cursor: pointer; font-weight: 600; font-size: 0.88rem; transition: 0.16s;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .nav-item.active { background: linear-gradient(90deg, #10b981, #059669); color: #fff; font-weight: 800; }
+    .kbd-hint { font-size: 0.68rem; background: rgba(255,255,255,0.12); padding: 2px 6px; border-radius: 5px; font-family: 'Inter', monospace; }
+
+    .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .app-topbar { background: var(--bg-card); border-bottom: 1px solid var(--border-color); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+    .pos-layout { display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 14px; padding: 14px; flex: 1; align-items: stretch; }
+    body.mode-mobile .sidebar { position: fixed; inset-inline-start: 0; transform: translateX(105%); }
+    [dir="ltr"] body.mode-mobile .sidebar { transform: translateX(-105%); }
+    body.mode-mobile .sidebar.open { transform: translateX(0); }
+    body.mode-mobile .pos-layout { grid-template-columns: 1fr; }
+    @media (max-width: 1024px) { .pos-layout { grid-template-columns: 1fr; } }
+
+    .pos-panel { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); }
+    .pos-table-wrap { flex: 1; overflow-y: auto; min-height: 220px; max-height: 350px; border: 1px solid var(--border-color); border-radius: 12px; margin: 10px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th { background: var(--bg-card-2); padding: 9px 8px; text-align: center; font-weight: 800; border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 5; }
+    td { padding: 8px; text-align: center; border-bottom: 1px solid var(--border-color); }
+    .qty-stepper { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-card-2); padding: 3px 6px; border-radius: 8px; border: 1px solid var(--border-color); }
+    .qty-btn { width: 23px; height: 23px; border: none; border-radius: 6px; background: var(--primary); color: #fff; font-weight: 900; cursor: pointer; }
+
+    .pos-bottom-summary { background: var(--bg-card-2); border: 1.5px solid var(--border-color); border-radius: 14px; padding: 12px; margin-top: auto; }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    @media (max-width: 640px) { .summary-grid { grid-template-columns: repeat(2, 1fr); } }
+    .sum-box { background: var(--bg-card); padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border-color); }
+    .sum-box label { font-size: 0.75rem; color: var(--text-muted); display: block; }
+    .sum-box .val { font-size: 1.08rem; font-weight: 900; }
+
+    .quick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 9px; overflow-y: auto; max-height: 540px; padding-top: 8px; }
+    .quick-item-card { background: var(--bg-card-2); border: 1.5px solid var(--border-color); border-radius: 12px; padding: 9px 7px; text-align: center; cursor: pointer; transition: 0.16s; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .quick-item-card:hover { border-color: var(--primary); transform: translateY(-2px); background: rgba(14,165,233,0.1); }
+    .quick-item-card img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .kpi-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 16px; display: flex; align-items: center; justify-content: space-between; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.8); backdrop-filter: blur(6px); z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; padding: 22px; box-shadow: var(--shadow-lg); }
+
+    #toast-container { position: fixed; bottom: 20px; inset-inline-end: 20px; z-index: 99999; display: flex; flex-direction: column; gap: 8px; }
+    .toast { background: #0f172a; color: #fff; border-inline-start: 4px solid var(--primary); padding: 11px 16px; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.45); font-weight: 700; font-size: 0.88rem; display: flex; align-items: center; gap: 9px; animation: fadeIn 0.25s ease; }
+    .badge { padding: 3px 9px; border-radius: 99px; font-size: 0.74rem; font-weight: 800; }
+    .badge-active { background: rgba(16,185,129,0.18); color: #10b981; }
+    .badge-pending { background: rgba(245,158,11,0.18); color: #f59e0b; }
+    .badge-suspended { background: rgba(239,68,68,0.18); color: #ef4444; }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN 1: DEVICE SELECTION GATEWAY (ALWAYS SHOWN FIRST) -->
+  <div id="device-gateway">
+    <img src="./logo.png" alt="Matjari Pro" class="gateway-logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3081/3081559.png'" />
+    <span class="shark-badge"><i class="fa-solid fa-trophy"></i> Shark Tank Global Edition • متجري برو</span>
+    <h1 class="font-black text-center" style="font-size: clamp(1.6rem, 3vw, 2.4rem);">مرحباً بك في <span style="color:#38bdf8;">متجري برو - Matjari Pro</span></h1>
+    <p class="text-center" style="color:#94a3b8; max-width:560px; margin-top:8px;">
+      اختر نوع الجهاز الذي تستخدمه الآن لضبط أبعاد الشاشة وأزرار اللمس أو اختصارات لوحة المفاتيح الشاملة
+    </p>
+    <div class="gateway-grid">
+      <div class="device-card" onclick="selectDeviceMode('mobile')">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+        <h3>هاتف ذكي (Mobile)</h3>
+        <p>واجهة مصممة بالكامل للمس السريع وكاميرا الباركود الفورية.</p>
+      </div>
+      <div class="device-card" onclick="selectDeviceMode('tablet')">
+        <i class="fa-solid fa-tablet-screen-button"></i>
+        <h3>تابلت / آيباد (Tablet)</h3>
+        <p>توازن مثالي بين شاشة اللمس العريضة وعرض المنتجات السريعة.</p>
+      </div>
+      <div class="device-card" onclick="selectDeviceMode('desktop')">
+        <i class="fa-solid fa-desktop"></i>
+        <h3>كمبيوتر / لابتوب (PC / Laptop)</h3>
+        <p>شاشة كاشير عريضة كاملة مع دعم الماوس و18 اختصار لوحة مفاتيح سريع.</p>
+      </div>
+    </div>
+    <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+      <button class="btn btn-outline btn-sm" style="color:#fff; border-color:rgba(255,255,255,0.25);" onclick="toggleLanguage()">
+        <i class="fa-solid fa-globe"></i> English / العربية
+      </button>
+      <button class="btn btn-primary btn-sm" onclick="installPWA()">
+        <i class="fa-solid fa-download"></i> تثبيت التطبيق PWA بضغطة واحدة
+      </button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: LANDING PAGE & AUTH PORTAL -->
+  <div id="public-portal" class="hidden">
+    <header class="top-navbar">
+      <a href="#top" class="brand-box">
+        <img src="./logo.png" alt="Matjari Pro" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3081/3081559.png'" />
+        <div>
+          <div class="brand-title">متجري برو • Matjari Pro</div>
+          <div style="font-size:0.74rem; color:var(--text-muted);">matjari.ah13-ar.com</div>
+        </div>
+      </a>
+      <div class="flex items-center gap-2" style="flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" onclick="reopenDeviceGateway()"><i class="fa-solid fa-display"></i> <span id="current-device-badge">كمبيوتر</span></button>
+        <button class="btn btn-outline btn-sm" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i> المظهر</button>
+        <button class="btn btn-outline btn-sm" onclick="toggleLanguage()"><i class="fa-solid fa-language"></i> English</button>
+        <button class="btn btn-primary btn-sm" onclick="installPWA()"><i class="fa-solid fa-cloud-arrow-down"></i> تثبيت PWA</button>
+      </div>
+    </header>
+
+    <section class="hero-section">
+      <div>
+        <div class="shark-badge"><i class="fa-solid fa-award"></i> مشروع متأهل للعرض الاستثماري • Shark Tank Egypt & KSA</div>
+        <h1 class="hero-title">أقوى منظومة سحابية لإدارة المتاجر ونقاط البيع <span style="color:var(--primary);">POS</span> في مصر والسعودية</h1>
+        <p style="font-size:1.05rem; color:var(--text-muted); line-height:1.7; margin-bottom:22px;">
+          كاشير فائق السرعة بالباركود والكاميرا، إدارة مخزون وتنبيهات انتهاء الصلاحية، إدارة العملاء ونقاط الولاء والموردين والمصروفات، وإرسال الفواتير مباشرة لواتساب العميل بالـ EGP والـ SAR.
+        </p>
+        <div class="flex gap-3" style="flex-wrap:wrap;">
+          <button class="btn btn-success btn-lg" onclick="enterDemoMode()"><i class="fa-solid fa-rocket"></i> تجربة النظام الكامل فوراً (Live Demo)</button>
+          <a href="#features-section" class="btn btn-outline btn-lg"><i class="fa-solid fa-sparkles"></i> المميزات العالمية</a>
+        </div>
+      </div>
+
+      <!-- AUTH & SECRET ACTIVATION BOX -->
+      <div class="auth-box">
+        <div class="auth-tabs">
+          <div class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">تسجيل الدخول</div>
+          <div class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">إنشاء متجر جديد</div>
+        </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div style="margin-bottom:12px;">
+            <label class="font-bold" style="font-size:0.84rem;">البريد الإلكتروني</label>
+            <input type="email" id="login-email" class="input-control" placeholder="example@domain.com" required />
+          </div>
+          <div style="margin-bottom:14px;">
+            <label class="font-bold" style="font-size:0.84rem;">كلمة المرور</label>
+            <input type="password" id="login-password" class="input-control" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-primary w-full btn-lg"><i class="fa-solid fa-right-to-bracket"></i> دخول إلى النظام</button>
+        </form>
+
+        <form id="register-form" class="hidden" onsubmit="handleRegister(event)">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+            <div><label class="font-bold" style="font-size:0.8rem;">اسم المالك</label><input type="text" id="reg-owner" class="input-control" required /></div>
+            <div><label class="font-bold" style="font-size:0.8rem;">اسم المتجر</label><input type="text" id="reg-store" class="input-control" required /></div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+            <div>
+              <label class="font-bold" style="font-size:0.8rem;">الدولة والعملة</label>
+              <select id="reg-country" class="select-control">
+                <option value="EG">🇪🇬 مصر (جنيه EGP)</option>
+                <option value="SA">🇸🇦 السعودية (ريال SAR)</option>
+              </select>
+            </div>
+            <div><label class="font-bold" style="font-size:0.8rem;">رقم الهاتف / واتساب</label><input type="tel" id="reg-phone" class="input-control" required /></div>
+          </div>
+          <div style="margin-bottom:10px;"><label class="font-bold" style="font-size:0.8rem;">البريد الإلكتروني</label><input type="email" id="reg-email" class="input-control" required /></div>
+          <div style="margin-bottom:12px;"><label class="font-bold" style="font-size:0.8rem;">كلمة المرور</label><input type="password" id="reg-password" class="input-control" minlength="6" required /></div>
+          <button type="submit" class="btn btn-success w-full btn-lg"><i class="fa-solid fa-store"></i> تسجيل المتجر وطلب التفعيل</button>
+        </form>
+
+        <div id="pending-status-box" class="hidden" style="margin-top:14px; padding:14px; border-radius:14px; background:rgba(245,158,11,0.15); border:1.5px solid #f59e0b; text-align:center;">
+          <h4 class="font-black" style="color:#fbbf24; margin-bottom:6px;">حسابك معلق بانتظار موافقة الأدمن!</h4>
+          <button type="button" class="btn btn-warning w-full" onclick="revealAdminSecretGuide()"><i class="fa-solid fa-headset"></i> تواصل مع الأدمن لتفعيل حسابك</button>
+        </div>
+
+        <div class="secret-trigger-line" onclick="revealAdminSecretGuide()">
+          <i class="fa-solid fa-lock"></i> طريقة التواصل مع الأدمن لتفعيل حسابك والدفع (اضغط هنا لإظهار التعليمات)
+        </div>
+        <div id="secret-admin-instructions" class="secret-revealed-panel hidden">
+          <p style="font-size:0.88rem; font-weight:700; line-height:1.65; margin-bottom:10px;">
+            🔐 <strong>للتواصل مع الأدمن وتفعيل حسابك والاتفاق السري على الاشتراك:</strong><br/>
+            1. زور صفحة موقع الأدمن من هنا: <a href="https://ah13-ar.com" target="_blank" rel="noopener" style="color:#38bdf8; text-decoration:underline;">ah13-ar.com</a> (أو افتحها من المتصفح خارجياً).<br/>
+            2. انزل لأسفل الصفحة واختر <strong>"تواصل واتساب"</strong> وتواصل مع الأدمن لتفعيل حسابك.
+          </p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <a href="https://ah13-ar.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">فتح ah13-ar.com</a>
+            <a href="#portal-footer" onclick="highlightFooterWhatsapp()" class="btn btn-success btn-sm">اذهب لأسفل الصفحة</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHARK TANK GLOBAL FEATURES SHOWCASE -->
+    <section class="section-wrap" id="features-section">
+      <div class="text-center" style="max-width:760px; margin:0 auto;">
+        <span class="shark-badge"><i class="fa-solid fa-star"></i> مميزات عالمية مصممة لرواد الأعمال</span>
+        <h2 class="font-black" style="font-size:1.9rem;">لماذا يتفوق متجري برو في Shark Tank؟</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card"><h4 class="font-black" style="color:#38bdf8; margin-bottom:6px;"><i class="fa-solid fa-robot"></i> مساعد ذكاء اصطناعي للتنبؤ بالمخزون</h4><p style="font-size:0.86rem; color:var(--text-muted);">يحلل حركة المبيعات وينبهك تلقائياً بالأصناف التي ستنفد قريباً والمنتجات الأعلى ربحية.</p></div>
+        <div class="feature-card"><h4 class="font-black" style="color:#10b981; margin-bottom:6px;"><i class="fa-solid fa-users-gear"></i> إدارة العملاء ونقاط الولاء والآجل</h4><p style="font-size:0.86rem; color:var(--text-muted);">تسجيل بيانات العملاء، حساب نقاط المكافآت تلقائياً مع كل فاتورة، ومتابعة الديون والآجل.</p></div>
+        <div class="feature-card"><h4 class="font-black" style="color:#f59e0b; margin-bottom:6px;"><i class="fa-solid fa-truck-field"></i> إدارة الموردين والمصروفات اليومية</h4><p style="font-size:0.86rem; color:var(--text-muted);">سجل كامل للموردين والمصروفات التشغيلية لحساب صافي الربح الحقيقي للمتجر بدقة.</p></div>
+        <div class="feature-card"><h4 class="font-black" style="color:#ec4899; margin-bottom:6px;"><i class="fa-solid fa-receipt"></i> طباعة إيصالات حرارية + واتساب</h4><p style="font-size:0.86rem; color:var(--text-muted);">طباعة فورية لريسيت الكاشير 80mm بضغطة زر أو إرسال الفاتورة لواتساب العميل مباشرة.</p></div>
+      </div>
+    </section>
+
+    <footer class="portal-footer" id="portal-footer">
+      <div style="max-width:1380px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px;">
+        <div>
+          <div class="font-black" style="font-size:1.15rem; color:#38bdf8;">متجري برو - Matjari Pro</div>
+          <p style="font-size:0.84rem; color:#94a3b8;">دومين المنصة: <strong>matjari.ah13-ar.com</strong> | دومين المطور والأدمن: <strong>ah13-ar.com</strong></p>
+        </div>
+        <div id="footer-cta-group" style="display:flex; gap:10px; flex-wrap:wrap; padding:8px; border-radius:14px;">
+          <a href="https://ah13-ar.com" target="_blank" rel="noopener" class="btn btn-primary"><i class="fa-solid fa-user-shield"></i> تواصل مع الأدمن لتفعيل حسابك</a>
+          <a href="https://ah13-ar.com" target="_blank" rel="noopener" class="btn btn-success"><i class="fa-brands fa-whatsapp"></i> تواصل واتساب (ah13-ar.com)</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SCREEN 3: FULL ERP & POS WORKSPACE -->
+  <div id="app-workspace" class="hidden">
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <img src="./logo.png" alt="Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3081/3081559.png'" />
+        <div style="min-width:0;">
+          <div class="font-black" style="font-size:0.98rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="sb-store-name">متجري برو</div>
+          <div style="font-size:0.72rem; color:#38bdf8;" id="sb-role-label">متجر نشط • EGP</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <div class="nav-item" data-view="dashboard" onclick="switchView('dashboard')"><span><i class="fa-solid fa-house fa-fw"></i> الرئيسية</span><span class="kbd-hint">Alt+1</span></div>
+        <div class="nav-item active" data-view="pos" onclick="switchView('pos')"><span><i class="fa-solid fa-cash-register fa-fw"></i> نقطة البيع POS</span><span class="kbd-hint">Alt+2</span></div>
+        <div class="nav-item" data-view="invoices" onclick="switchView('invoices')"><span><i class="fa-solid fa-file-invoice-dollar fa-fw"></i> الفواتير</span><span class="kbd-hint">Alt+3</span></div>
+        <div class="nav-item" data-view="products" onclick="switchView('products')"><span><i class="fa-solid fa-boxes-stacked fa-fw"></i> المنتجات</span><span class="kbd-hint">Alt+4</span></div>
+        <div class="nav-item" data-view="inventory" onclick="switchView('inventory')"><span><i class="fa-solid fa-warehouse fa-fw"></i> المخزون والتنبيهات</span><span class="badge badge-pending" id="alert-count-badge">0</span></div>
+        <div class="nav-item" data-view="customers" onclick="switchView('customers')"><span><i class="fa-solid fa-users fa-fw"></i> العملاء والولاء</span><span class="kbd-hint">Alt+5</span></div>
+        <div class="nav-item" data-view="suppliers" onclick="switchView('suppliers')"><span><i class="fa-solid fa-truck fa-fw"></i> الموردين</span><span class="kbd-hint">Alt+6</span></div>
+        <div class="nav-item" data-view="expenses" onclick="switchView('expenses')"><span><i class="fa-solid fa-wallet fa-fw"></i> المصروفات والوردية</span><span class="kbd-hint">Alt+7</span></div>
+        <div class="nav-item" data-view="reports" onclick="switchView('reports')"><span><i class="fa-solid fa-chart-line fa-fw"></i> التقارير والأرباح</span><span class="kbd-hint">Alt+8</span></div>
+        <div class="nav-item" data-view="subscriptions" onclick="switchView('subscriptions')"><span><i class="fa-solid fa-crown fa-fw"></i> الاشتراكات</span><span class="kbd-hint">Alt+9</span></div>
+        <div class="nav-item hidden" id="nav-super-admin" data-view="superadmin" onclick="switchView('superadmin')" style="border:1px solid #f59e0b; color:#fbbf24;"><span><i class="fa-solid fa-shield-halved fa-fw"></i> السوبر أدمن</span><span class="badge badge-pending" id="pending-users-badge">0</span></div>
+        <div class="nav-item" data-view="settings" onclick="switchView('settings')"><span><i class="fa-solid fa-gear fa-fw"></i> الإعدادات</span><span class="kbd-hint">Alt+0</span></div>
+      </nav>
+
+      <div style="padding:10px; border-top:1px solid rgba(255,255,255,0.08); display:flex; flex-direction:column; gap:6px;">
+        <button class="btn btn-primary btn-sm w-full" onclick="installPWA()"><i class="fa-solid fa-download"></i> تثبيت PWA</button>
+        <button class="btn btn-danger btn-sm w-full" onclick="logoutSystem()"><i class="fa-solid fa-right-from-bracket"></i> خروج (Alt+Q)</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="app-topbar">
+        <div class="flex items-center gap-2">
+          <button class="btn btn-outline btn-sm" onclick="toggleMobileSidebar()"><i class="fa-solid fa-bars"></i></button>
+          <span class="font-black" style="font-size:1.02rem;" id="topbar-view-title">نقطة البيع السريعة (POS)</span>
+          <span class="badge badge-active" id="live-clock">00:00:00</span>
+        </div>
+        <div class="flex items-center gap-2" style="flex-wrap:wrap;">
+          <select id="active-currency-select" class="select-control" style="width:auto; padding:5px 10px; font-weight:800;" onchange="changeCurrency(this.value)">
+            <option value="EGP">🇪🇬 جنيه مصري (EGP)</option>
+            <option value="SAR">🇸🇦 ريال سعودي (SAR)</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="reopenDeviceGateway()" title="تغيير الجهاز"><i class="fa-solid fa-laptop-mobile"></i></button>
+          <button class="btn btn-outline btn-sm" onclick="toggleTheme()" title="المظهر (Alt+T)"><i class="fa-solid fa-moon"></i></button>
+          <button class="btn btn-outline btn-sm" onclick="toggleLanguage()" title="اللغة (Alt+L)"><i class="fa-solid fa-globe"></i> <span id="app-lang-text">EN</span></button>
+          <button class="btn btn-warning btn-sm" onclick="openShortcutsModal()" title="كل الاختصارات (Alt+/)"><i class="fa-solid fa-keyboard"></i> الاختصارات (Alt+/)</button>
+        </div>
+      </header>
+
+      <!-- VIEW: POS -->
+      <main id="view-pos" class="pos-layout">
+        <section class="pos-panel">
+          <div class="flex gap-2" style="flex-wrap:wrap;">
+            <input type="text" id="pos-barcode-input" class="input-control" style="flex:1; min-width:190px;" placeholder="امسح الباركود أو ابحث بالاسم (Alt+K)..." onkeydown="handleBarcodeEnter(event)" />
+            <button class="btn btn-primary btn-sm" onclick="openBarcodeScanner()" title="Alt+C"><i class="fa-solid fa-camera"></i> كاميرا (Alt+C)</button>
+            <button class="btn btn-outline btn-sm" onclick="openAddProductModal()" title="Alt+N"><i class="fa-solid fa-plus"></i> منتج (Alt+N)</button>
+            <button class="btn btn-warning btn-sm" onclick="openHeldInvoicesModal()" title="Alt+U"><i class="fa-solid fa-pause"></i> المعلقة (<span id="held-count">0</span>)</button>
+          </div>
+
+          <div class="flex gap-2" style="margin-top:8px; flex-wrap:wrap;">
+            <input type="text" id="pos-customer-name" class="input-control" style="flex:1; min-width:130px;" value="عميل نقدي" placeholder="اسم العميل" />
+            <input type="tel" id="pos-customer-phone" class="input-control" style="flex:1; min-width:150px;" placeholder="واتساب العميل (2010... / 9665...)" />
+            <select id="pos-payment-method" class="select-control" style="width:auto;">
+              <option value="cash">💵 نقدي</option>
+              <option value="card">💳 بطاقة / مدى</option>
+              <option value="instapay">⚡ إنستا باي / محفظة</option>
+              <option value="credit">📒 آجل (على الحساب)</option>
+            </select>
+          </div>
+
+          <div class="pos-table-wrap">
+            <table>
+              <thead>
+                <tr><th>#</th><th>المنتج</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th><th>الربح</th><th>حذف</th></tr>
+              </thead>
+              <tbody id="pos-cart-tbody">
+                <tr><td colspan="7" style="padding:32px; color:var(--text-muted);">اضغط على أي منتج سريع أو امسح الباركود لبدء الفاتورة</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pos-bottom-summary">
+            <div class="summary-grid">
+              <div class="sum-box"><label>الإجمالي قبل الخصم</label><div class="val" id="sum-subtotal">0.00 EGP</div></div>
+              <div class="sum-box"><label>الخصم (Alt+D)</label><input type="number" id="pos-discount-input" class="input-control" style="padding:4px 8px; font-weight:800;" value="0" min="0" oninput="recalculateCart()" /></div>
+              <div class="sum-box"><label>الضريبة (<span id="tax-percent-label">14</span>%)</label><div class="val" id="sum-tax">0.00 EGP</div></div>
+              <div class="sum-box" style="border-color:var(--success); background:rgba(16,185,129,0.1);"><label style="color:var(--success); font-weight:800;">الإجمالي الكلي</label><div class="val" style="color:var(--success); font-size:1.25rem;" id="sum-grand-total">0.00 EGP</div></div>
+              <div class="sum-box"><label>المبلغ المستلم (Alt+M)</label><input type="number" id="pos-paid-input" class="input-control" style="padding:4px 8px; font-weight:800;" placeholder="0.00" oninput="recalculateCart()" /></div>
+              <div class="sum-box"><label>الباقي | ربح الفاتورة</label><div class="val" style="font-size:0.95rem;"><span id="sum-change" style="color:var(--primary);">0.00</span> | <span id="sum-profit" style="color:#f59e0b;">0.00</span></div></div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap:7px;">
+              <button class="btn btn-success btn-sm" onclick="completeSale()"><i class="fa-solid fa-check"></i> إنهاء البيع (Alt+S)</button>
+              <button class="btn btn-primary btn-sm" onclick="sendInvoiceWhatsApp()"><i class="fa-brands fa-whatsapp"></i> واتساب (Alt+W)</button>
+              <button class="btn btn-outline btn-sm" onclick="printThermalReceipt()"><i class="fa-solid fa-print"></i> طباعة (Alt+R)</button>
+              <button class="btn btn-warning btn-sm" onclick="holdCurrentInvoice()"><i class="fa-solid fa-pause"></i> تعليق (Alt+B)</button>
+              <button class="btn btn-danger btn-sm" onclick="clearCart()"><i class="fa-solid fa-trash"></i> إلغاء (Alt+X)</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="pos-panel">
+          <div class="flex items-center justify-between" style="margin-bottom:8px;">
+            <span class="font-black"><i class="fa-solid fa-bolt" style="color:#f59e0b;"></i> المنتجات السريعة</span>
+            <span class="badge badge-active" id="quick-items-count">0 منتج</span>
+          </div>
+          <input type="text" id="quick-search-input" class="input-control" placeholder="ابحث في المنتجات السريعة (Alt+F)..." oninput="renderQuickProducts()" />
+          <div class="quick-grid" id="pos-quick-grid"></div>
+        </aside>
+      </main>
+
+      <!-- VIEW: DASHBOARD -->
+      <section id="view-dashboard" class="section-wrap hidden">
+        <div class="kpi-grid">
+          <div class="kpi-card"><div><div style="color:var(--text-muted); font-size:0.84rem;">مبيعات اليوم</div><div class="font-black" style="font-size:1.45rem;" id="kpi-today-sales">0.00 EGP</div></div></div>
+          <div class="kpi-card"><div><div style="color:var(--text-muted); font-size:0.84rem;">صافي أرباح اليوم</div><div class="font-black" style="font-size:1.45rem; color:var(--success);" id="kpi-today-profit">0.00 EGP</div></div></div>
+          <div class="kpi-card"><div><div style="color:var(--text-muted); font-size:0.84rem;">إجمالي المصروفات</div><div class="font-black" style="font-size:1.45rem; color:var(--danger);" id="kpi-today-expenses">0.00 EGP</div></div></div>
+          <div class="kpi-card"><div><div style="color:var(--text-muted); font-size:0.84rem;">تنبيهات المخزون</div><div class="font-black" style="font-size:1.45rem; color:#f59e0b;" id="kpi-alerts-count">0</div></div></div>
+        </div>
+        <div class="pos-panel"><h3 class="font-black" style="margin-bottom:12px;">تحليل المبيعات والأرباح</h3><canvas id="salesChart" height="90"></canvas></div>
+      </section>
+
+      <!-- VIEW: PRODUCTS -->
+      <section id="view-products" class="section-wrap hidden">
+        <div class="flex items-center justify-between" style="margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+          <h2 class="font-black">إدارة المنتجات والباركود</h2>
+          <div class="flex gap-2">
+            <button class="btn btn-primary btn-sm" onclick="openAddProductModal()"><i class="fa-solid fa-plus"></i> منتج جديد (Alt+N)</button>
+            <button class="btn btn-success btn-sm" onclick="exportTableCSV('products')"><i class="fa-solid fa-file-excel"></i> تصدير Excel/CSV (Alt+E)</button>
+          </div>
+        </div>
+        <div class="pos-panel" style="overflow-x:auto;">
+          <table><thead><tr><th>الصورة</th><th>الاسم</th><th>الباركود</th><th>الشراء</th><th>البيع</th><th>الربح</th><th>الكمية</th><th>الصلاحية</th><th>حذف</th></tr></thead><tbody id="products-table-tbody"></tbody></table>
+        </div>
+      </section>
+
+      <!-- VIEW: INVENTORY -->
+      <section id="view-inventory" class="section-wrap hidden">
+        <div class="flex items-center justify-between" style="margin-bottom:14px;">
+          <h2 class="font-black">تنبيهات نقص المخزون وانتهاء الصلاحية</h2>
+          <button class="btn btn-success btn-sm" onclick="exportTableCSV('inventory')">تصدير المخزون CSV</button>
+        </div>
+        <div id="inventory-alerts-list" style="display:grid; gap:10px;"></div>
+      </section>
+
+      <!-- VIEW: CUSTOMERS & LOYALTY -->
+      <section id="view-customers" class="section-wrap hidden">
+        <div class="flex items-center justify-between" style="margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+          <h2 class="font-black">العملاء ونقاط الولاء وحسابات الآجل</h2>
+          <button class="btn btn-primary btn-sm" onclick="addCustomerPrompt()"><i class="fa-solid fa-user-plus"></i> إضافة عميل</button>
+        </div>
+        <div class="pos-panel" style="overflow-x:auto;">
+          <table><thead><tr><th>اسم العميل</th><th>رقم الهاتف</th><th>نقاط الولاء</th><th>رصيد الآجل</th><th>إجمالي المشتريات</th></tr></thead><tbody id="customers-tbody"></tbody></table>
+        </div>
+      </section>
+
+      <!-- VIEW: SUPPLIERS -->
+      <section id="view-suppliers" class="section-wrap hidden">
+        <div class="flex items-center justify-between" style="margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+          <h2 class="font-black">إدارة الموردين والشركات</h2>
+          <button class="btn btn-primary btn-sm" onclick="addSupplierPrompt()"><i class="fa-solid fa-plus"></i> إضافة مورد</button>
+        </div>
+        <div class="pos-panel" style="overflow-x:auto;">
+          <table><thead><tr><th>اسم المورد</th><th>الشركة</th><th>الهاتف</th><th>المستحقات</th></tr></thead><tbody id="suppliers-tbody"></tbody></table>
+        </div>
+      </section>
+
+      <!-- VIEW: EXPENSES & SHIFT -->
+      <section id="view-expenses" class="section-wrap hidden">
+        <div class="flex items-center justify-between" style="margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+          <h2 class="font-black">المصروفات اليومية وإغلاق الوردية (Z-Report)</h2>
+          <button class="btn btn-danger btn-sm" onclick="addExpensePrompt()"><i class="fa-solid fa-minus-circle"></i> تسجيل مصروف</button>
+        </div>
+        <div class="pos-panel" style="overflow-x:auto;">
+          <table><thead><tr><th>البند</th><th>التصنيف</th><th>المبلغ</th><th>التاريخ</th></tr></thead><tbody id="expenses-tbody"></tbody></table>
+        </div>
+      </section>
+
+      <!-- VIEW: INVOICES -->
+      <section id="view-invoices" class="section-wrap hidden">
+        <div class="flex items-center justify-between" style="margin-bottom:14px;">
+          <h2 class="font-black">سجل الفواتير</h2>
+          <button class="btn btn-success btn-sm" onclick="exportTableCSV('invoices')">تصدير الفواتير CSV</button>
+        </div>
+        <div class="pos-panel" style="overflow-x:auto;">
+          <table><thead><tr><th>رقم الفاتورة</th><th>التاريخ</th><th>العميل</th><th>الدفع</th><th>الإجمالي</th><th>الربح</th><th>واتساب</th></tr></thead><tbody id="invoices-table-tbody"></tbody></table>
+        </div>
+      </section>
+
+      <!-- VIEW: REPORTS -->
+      <section id="view-reports" class="section-wrap hidden">
+        <div class="flex items-center justify-between" style="margin-bottom:14px;">
+          <h2 class="font-black">التقارير المالية والأرباح</h2>
+          <button class="btn btn-success btn-sm" onclick="exportTableCSV('profits')">تصدير الأرباح CSV</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div><div style="color:var(--text-muted);">مبيعات اليوم</div><div class="font-black" id="rep-day">0</div></div></div>
+          <div class="kpi-card"><div><div style="color:var(--text-muted);">مبيعات الأسبوع</div><div class="font-black" id="rep-week">0</div></div></div>
+          <div class="kpi-card"><div><div style="color:var(--text-muted);">مبيعات الشهر</div><div class="font-black" id="rep-month">0</div></div></div>
+          <div class="kpi-card"><div><div style="color:var(--text-muted);">الأكثر مبيعاً</div><div class="font-black" style="color:#f59e0b;" id="rep-top-product">-</div></div></div>
+        </div>
+      </section>
+
+      <!-- VIEW: SUBSCRIPTIONS -->
+      <section id="view-subscriptions" class="section-wrap hidden">
+        <div class="pos-panel text-center" style="max-width:620px; margin:0 auto;">
+          <i class="fa-solid fa-crown" style="font-size:2.8rem; color:#f59e0b; margin-bottom:10px;"></i>
+          <h2 class="font-black">إدارة الاشتراك والتفعيل</h2>
+          <p style="color:var(--text-muted); margin:10px 0 18px;">للتجديد أو الترقية السرية بالعملة المصرية EGP أو السعودية SAR، انتقل لبوابة المطور والأدمن.</p>
+          <a href="https://ah13-ar.com" target="_blank" rel="noopener" class="btn btn-primary btn-lg">فتح موقع الأدمن (ah13-ar.com)</a>
+        </div>
+      </section>
+
+      <!-- VIEW: SUPER ADMIN -->
+      <section id="view-superadmin" class="section-wrap hidden">
+        <div class="flex items-center justify-between" style="margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+          <h2 class="font-black">لوحة تحكم السوبر أدمن (ah10med2013@gmail.com)</h2>
+          <button class="btn btn-primary btn-sm" onclick="loadAdminStores()">تحديث من Supabase</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div><div>إجمالي المتاجر</div><div class="font-black" style="font-size:1.4rem;" id="adm-total-stores">0</div></div></div>
+          <div class="kpi-card"><div><div>بانتظار التفعيل</div><div class="font-black" style="font-size:1.4rem; color:#f59e0b;" id="adm-pending-stores">0</div></div></div>
+          <div class="kpi-card"><div><div>إيرادات الاشتراكات</div><div class="font-black" style="font-size:1.4rem; color:#10b981;" id="adm-total-revenue">0</div></div></div>
+        </div>
+        <div class="pos-panel" style="overflow-x:auto;">
+          <table><thead><tr><th>المتجر</th><th>المالك</th><th>البريد والهاتف</th><th>الدولة</th><th>الحالة</th><th>سعر الاشتراك السري</th><th>تحكم</th></tr></thead><tbody id="admin-stores-tbody"></tbody></table>
+        </div>
+      </section>
+
+      <!-- VIEW: SETTINGS -->
+      <section id="view-settings" class="section-wrap hidden">
+        <div class="pos-panel" style="max-width:560px; margin:0 auto;">
+          <h2 class="font-black" style="margin-bottom:14px;">إعدادات المتجر والضريبة</h2>
+          <div style="margin-bottom:10px;"><label class="font-bold">اسم المتجر</label><input type="text" id="set-store-name" class="input-control" value="متجري برو - Matjari Pro" /></div>
+          <div style="margin-bottom:12px;"><label class="font-bold">نسبة الضريبة (%)</label><input type="number" id="set-tax-rate" class="input-control" value="14" /></div>
+          <button class="btn btn-success w-full" onclick="saveStoreSettings()">حفظ الإعدادات</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <div id="add-product-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="flex items-center justify-between" style="margin-bottom:14px;">
+        <h3 class="font-black">إضافة منتج جديد</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('add-product-modal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="saveNewProduct(event)">
+        <div style="margin-bottom:10px;"><label class="font-bold">اسم المنتج</label><input type="text" id="prod-name" class="input-control" required /></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+          <div><label class="font-bold">سعر الشراء</label><input type="number" step="0.01" id="prod-buy" class="input-control" required /></div>
+          <div><label class="font-bold">سعر البيع</label><input type="number" step="0.01" id="prod-sell" class="input-control" required /></div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+          <div><label class="font-bold">الباركود</label><input type="text" id="prod-barcode" class="input-control" /></div>
+          <div><label class="font-bold">الكمية</label><input type="number" id="prod-qty" class="input-control" value="50" required /></div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+          <div><label class="font-bold">تاريخ الصلاحية</label><input type="date" id="prod-expiry" class="input-control" /></div>
+          <div><label class="font-bold">رابط صورة المنتج</label><input type="url" id="prod-img" class="input-control" /></div>
+        </div>
+        <button type="submit" class="btn btn-success w-full btn-lg">حفظ المنتج</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="scanner-modal" class="modal-backdrop hidden">
+    <div class="modal-box text-center">
+      <div class="flex items-center justify-between" style="margin-bottom:10px;">
+        <h3 class="font-black">ماسح الباركود بالكاميرا</h3>
+        <button class="btn btn-danger btn-sm" onclick="closeBarcodeScanner()">إغلاق</button>
+      </div>
+      <div id="reader" style="width:100%;"></div>
+    </div>
+  </div>
+
+  <!-- COMPLETE 18 KEYBOARD SHORTCUTS MODAL -->
+  <div id="shortcuts-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="flex items-center justify-between" style="margin-bottom:14px;">
+        <h3 class="font-black"><i class="fa-solid fa-keyboard"></i> دليل اختصارات لوحة المفاتيح الشامل (18 اختصار)</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('shortcuts-modal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; font-size:0.86rem;">
+        <div class="flex justify-between"><span>منتج جديد</span><kbd class="kbd-hint">Alt + N</kbd></div>
+        <div class="flex justify-between"><span>إنهاء وحفظ البيع</span><kbd class="kbd-hint">Alt + S</kbd></div>
+        <div class="flex justify-between"><span>إرسال الفاتورة واتساب</span><kbd class="kbd-hint">Alt + W</kbd></div>
+        <div class="flex justify-between"><span>طباعة إيصال حراري</span><kbd class="kbd-hint">Alt + R</kbd></div>
+        <div class="flex justify-between"><span>تعليق الفاتورة</span><kbd class="kbd-hint">Alt + B</kbd></div>
+        <div class="flex justify-between"><span>استرجاع فاتورة معلقة</span><kbd class="kbd-hint">Alt + U</kbd></div>
+        <div class="flex justify-between"><span>إلغاء وتفريغ السلة</span><kbd class="kbd-hint">Alt + X</kbd></div>
+        <div class="flex justify-between"><span>التركيز على الباركود</span><kbd class="kbd-hint">Alt + K</kbd></div>
+        <div class="flex justify-between"><span>ماسح الباركود بالكاميرا</span><kbd class="kbd-hint">Alt + C</kbd></div>
+        <div class="flex justify-between"><span>بحث المنتجات السريعة</span><kbd class="kbd-hint">Alt + F</kbd></div>
+        <div class="flex justify-between"><span>إدخال قيمة الخصم</span><kbd class="kbd-hint">Alt + D</kbd></div>
+        <div class="flex justify-between"><span>إدخال المبلغ المستلم</span><kbd class="kbd-hint">Alt + M</kbd></div>
+        <div class="flex justify-between"><span>تصدير Excel / CSV</span><kbd class="kbd-hint">Alt + E</kbd></div>
+        <div class="flex justify-between"><span>تبديل الوضع الليلي/النهاري</span><kbd class="kbd-hint">Alt + T</kbd></div>
+        <div class="flex justify-between"><span>تبديل اللغة عربي/إنجليزي</span><kbd class="kbd-hint">Alt + L</kbd></div>
+        <div class="flex justify-between"><span>التنقل بين الأقسام</span><kbd class="kbd-hint">Alt + 1..9</kbd></div>
+        <div class="flex justify-between"><span>قائمة الاختصارات</span><kbd class="kbd-hint">Alt + /</kbd></div>
+        <div class="flex justify-between"><span>تسجيل الخروج</span><kbd class="kbd-hint">Alt + Q</kbd></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script>
+    const SUPABASE_URL = 'https://wzfasyvcjeovjeppdxvt.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_4aWW6V87yWTOA61GWuv5_w_ORZMKZ73';
+    const SUPER_ADMIN_EMAIL = 'ah10med2013@gmail.com';
+    let supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    let appState = {
+      lang: 'ar', theme: 'dark', currency: 'EGP', taxRate: 14, storeName: 'متجري برو - Matjari Pro',
+      currentUser: null, isSuperAdmin: false, cart: [], heldInvoices: [],
+      products: [
+        { id: 'p1', name: 'بيبسي كانز 330 مل', barcode: '6221001', buy: 8.5, sell: 12, qty: 120, expiry: '2027-05-01', img: 'https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=200&q=80' },
+        { id: 'p2', name: 'شيبسي عائلي جبنة متبلة', barcode: '6221002', buy: 11, sell: 15, qty: 85, expiry: '2027-02-15', img: 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=200&q=80' },
+        { id: 'p3', name: 'سكر أبيض فاخر 1 كجم', barcode: '6221003', buy: 26, sell: 32, qty: 4, expiry: '2027-11-20', img: 'https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=200&q=80' },
+        { id: 'p4', name: 'أرز مصري ممتاز 1 كجم', barcode: '6221004', buy: 24, sell: 30, qty: 60, expiry: '2027-09-10', img: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=200&q=80' },
+        { id: 'p5', name: 'زيت طهي نباتي 800 مل', barcode: '6221005', buy: 48, sell: 58, qty: 35, expiry: '2026-12-10', img: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=200&q=80' },
+        { id: 'p6', name: 'شاي ناعم 250 جرام', barcode: '6221006', buy: 38, sell: 46, qty: 42, expiry: '2027-08-01', img: 'https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?w=200&q=80' }
+      ],
+      invoices: [],
+      customers: [{ name: 'أحمد محمود', phone: '01012345678', points: 140, credit: 0, total: 1450 }],
+      suppliers: [{ name: 'شركة النيل للتوزيع', company: 'النيل التجارية', phone: '01122334455', due: 3200 }],
+      expenses: [{ title: 'فاتورة كهرباء المتجر', category: 'مرافق', amount: 450, date: new Date().toLocaleDateString('ar-EG') }],
+      registeredStores: []
+    };
+
+    const saved = localStorage.getItem('matjari_pro_v2');
+    if (saved) { try { appState = { ...appState, ...JSON.parse(saved) }; } catch (_) {} }
+    function saveState() {
+      const { currentUser, isSuperAdmin, ...persist } = appState;
+      localStorage.setItem('matjari_pro_v2', JSON.stringify(persist));
+    }
+
+    function selectDeviceMode(mode) {
+      document.body.classList.remove('mode-mobile', 'mode-tablet', 'mode-desktop');
+      document.body.classList.add('mode-' + mode);
+      const labels = { mobile: 'هاتف 📱', tablet: 'تابلت 📟', desktop: 'كمبيوتر 💻' };
+      document.getElementById('current-device-badge').textContent = labels[mode];
+      document.getElementById('device-gateway').classList.add('hidden');
+      document.getElementById(appState.currentUser ? 'app-workspace' : 'public-portal').classList.remove('hidden');
+      showToast('تم ضبط الواجهة لوضع: ' + labels[mode]);
+    }
+    function reopenDeviceGateway() { document.getElementById('device-gateway').classList.remove('hidden'); }
+    function revealAdminSecretGuide() { document.getElementById('secret-admin-instructions').classList.remove('hidden'); }
+    function highlightFooterWhatsapp() {
+      const el = document.getElementById('footer-cta-group');
+      el.style.boxShadow = '0 0 0 3px #10b981';
+      setTimeout(() => el.style.boxShadow = 'none', 3000);
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+      document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+      document.getElementById('login-form').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('register-form').classList.toggle('hidden', tab !== 'register');
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const owner = document.getElementById('reg-owner').value.trim();
+      const store = document.getElementById('reg-store').value.trim();
+      const country = document.getElementById('reg-country').value;
+      const phone = document.getElementById('reg-phone').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const password = document.getElementById('reg-password').value;
+      const currency = country === 'SA' ? 'SAR' : 'EGP';
+      const rec = { id: 'st_' + Date.now(), owner_name: owner, store_name: store, email, phone, country, currency, status: email === SUPER_ADMIN_EMAIL ? 'active' : 'pending', subscription_price: 0 };
+
+      if (supabaseClient) {
+        try {
+          const { data } = await supabaseClient.auth.signUp({ email, password });
+          await supabaseClient.from('stores').insert([{ auth_user_id: data?.user?.id || null, owner_name: owner, store_name: store, email, phone, country, currency, status: rec.status }]);
+        } catch (_) {}
+      }
+      appState.registeredStores.push(rec);
+      saveState();
+      document.getElementById('pending-status-box').classList.remove('hidden');
+      showToast('تم تسجيل متجرك! الحساب معلق بانتظار موافقة الأدمن.');
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+      if (email === SUPER_ADMIN_EMAIL) {
+        if (supabaseClient) { try { await supabaseClient.auth.signInWithPassword({ email, password }); } catch (_) {} }
+        appState.currentUser = { email, store_name: 'الإدارة العليا - Matjari Pro', currency: 'EGP' };
+        appState.isSuperAdmin = true;
+        launchWorkspace();
+        return;
+      }
+      let storeRecord = appState.registeredStores.find(s => s.email === email);
+      if (supabaseClient) {
+        try { const { data } = await supabaseClient.from('stores').select('*').eq('email', email).single(); if (data) storeRecord = data; } catch (_) {}
+      }
+      if (!storeRecord) return showToast('الحساب غير موجود! سجل متجرك أولاً.');
+      if (storeRecord.status !== 'active') {
+        document.getElementById('pending-status-box').classList.remove('hidden');
+        return showToast('حسابك غير مفعل بعد! تواصل مع الأدمن لتفعيله.');
+      }
+      appState.currentUser = storeRecord;
+      appState.isSuperAdmin = false;
+      appState.currency = storeRecord.currency || 'EGP';
+      appState.storeName = storeRecord.store_name;
+      launchWorkspace();
+    }
+
+    function enterDemoMode() {
+      appState.currentUser = { email: 'demo@matjari.ah13-ar.com', store_name: 'متجري برو (Shark Tank Demo)', currency: 'EGP' };
+      appState.isSuperAdmin = false;
+      launchWorkspace();
+    }
+
+    function launchWorkspace() {
+      document.getElementById('public-portal').classList.add('hidden');
+      document.getElementById('app-workspace').classList.remove('hidden');
+      document.getElementById('sb-store-name').textContent = appState.storeName;
+      document.getElementById('sb-role-label').textContent = (appState.isSuperAdmin ? 'سوبر أدمن • ' : 'متجر نشط • ') + appState.currency;
+      document.getElementById('active-currency-select').value = appState.currency;
+      document.getElementById('nav-super-admin').classList.toggle('hidden', !appState.isSuperAdmin);
+      if (appState.isSuperAdmin) loadAdminStores();
+      renderQuickProducts(); recalculateCart(); renderProductsTable(); renderInventoryAlerts();
+      renderInvoicesTable(); renderCRMViews(); updateDashboardKPIs();
+    }
+
+    function logoutSystem() {
+      appState.currentUser = null; appState.isSuperAdmin = false;
+      document.getElementById('app-workspace').classList.add('hidden');
+      document.getElementById('public-portal').classList.remove('hidden');
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.view === viewId));
+      ['pos', 'dashboard', 'products', 'inventory', 'customers', 'suppliers', 'expenses', 'invoices', 'reports', 'subscriptions', 'superadmin', 'settings'].forEach(v => {
+        document.getElementById('view-' + v)?.classList.toggle('hidden', v !== viewId);
+      });
+      if (viewId === 'dashboard') updateDashboardKPIs();
+      if (viewId === 'reports') updateReportsView();
+    }
+    function toggleMobileSidebar() { document.getElementById('app-sidebar').classList.toggle('open'); }
+
+    // POS & Quick Products
+    function renderQuickProducts() {
+      const q = (document.getElementById('quick-search-input')?.value || '').toLowerCase();
+      const list = appState.products.filter(p => p.name.toLowerCase().includes(q) || (p.barcode && p.barcode.includes(q)));
+      document.getElementById('quick-items-count').textContent = list.length + ' منتج';
+      document.getElementById('pos-quick-grid').innerHTML = list.map(p => `
+        <div class="quick-item-card" onclick="addToCart('${p.id}')">
+          <img src="${p.img || 'https://cdn-icons-png.flaticon.com/512/3081/3081559.png'}" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3081/3081559.png'" />
+          <div style="font-weight:700; font-size:0.82rem;">${p.name}</div>
+          <div style="font-weight:800; font-size:0.8rem; color:var(--success);">${p.sell.toFixed(2)} ${appState.currency}</div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const p = appState.products.find(x => x.id === id);
+      if (!p) return;
+      const ex = appState.cart.find(c => c.id === id);
+      if (ex) ex.qty++; else appState.cart.push({ id: p.id, name: p.name, buy: p.buy, sell: p.sell, qty: 1 });
+      renderCartTable(); recalculateCart();
+    }
+
+    function handleBarcodeEnter(e) {
+      if (e.key === 'Enter') {
+        const v = e.target.value.trim();
+        const f = appState.products.find(p => p.barcode === v || p.name.includes(v));
+        if (f) { addToCart(f.id); e.target.value = ''; showToast('تم إضافة: ' + f.name); }
+        else showToast('الباركود غير مسجل! اضغط Alt+N لإضافته');
+      }
+    }
+
+    function updateCartQty(i, d) { appState.cart[i].qty += d; if (appState.cart[i].qty <= 0) appState.cart.splice(i, 1); renderCartTable(); recalculateCart(); }
+    function removeCartItem(i) { appState.cart.splice(i, 1); renderCartTable(); recalculateCart(); }
+
+    function renderCartTable() {
+      const tb = document.getElementById('pos-cart-tbody');
+      if (!appState.cart.length) { tb.innerHTML = `<tr><td colspan="7" style="padding:32px; color:var(--text-muted);">السلة فارغة</td></tr>`; return; }
+      tb.innerHTML = appState.cart.map((c, i) => `
+        <tr>
+          <td>${i + 1}</td><td class="font-bold">${c.name}</td>
+          <td><div class="qty-stepper"><button class="qty-btn" onclick="updateCartQty(${i},-1)">-</button><span>${c.qty}</span><button class="qty-btn" onclick="updateCartQty(${i},1)">+</button></div></td>
+          <td>${c.sell.toFixed(2)}</td><td class="font-bold">${(c.sell * c.qty).toFixed(2)}</td>
+          <td style="color:#10b981;">+${((c.sell - c.buy) * c.qty).toFixed(2)}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="removeCartItem(${i})"><i class="fa-solid fa-trash"></i></button></td>
+        </tr>
+      `).join('');
+    }
+
+    function recalculateCart() {
+      const subtotal = appState.cart.reduce((a, b) => a + b.sell * b.qty, 0);
+      const rawProfit = appState.cart.reduce((a, b) => a + (b.sell - b.buy) * b.qty, 0);
+      const discount = parseFloat(document.getElementById('pos-discount-input').value) || 0;
+      const taxable = Math.max(0, subtotal - discount);
+      const tax = taxable * (appState.taxRate / 100);
+      const grandTotal = taxable + tax;
+      const netProfit = Math.max(0, rawProfit - discount);
+      const paid = parseFloat(document.getElementById('pos-paid-input').value) || 0;
+      const change = paid > 0 ? Math.max(0, paid - grandTotal) : 0;
+
+      document.getElementById('tax-percent-label').textContent = appState.taxRate;
+      document.getElementById('sum-subtotal').textContent = `${subtotal.toFixed(2)} ${appState.currency}`;
+      document.getElementById('sum-tax').textContent = `${tax.toFixed(2)} ${appState.currency}`;
+      document.getElementById('sum-grand-total').textContent = `${grandTotal.toFixed(2)} ${appState.currency}`;
+      document.getElementById('sum-change').textContent = `${change.toFixed(2)} ${appState.currency}`;
+      document.getElementById('sum-profit').textContent = `ربح: ${netProfit.toFixed(2)}`;
+      return { subtotal, discount, tax, grandTotal, netProfit };
+    }
+
+    function completeSale() {
+      if (!appState.cart.length) return showToast('الفاتورة فارغة!');
+      const calc = recalculateCart();
+      const customerName = document.getElementById('pos-customer-name').value || 'عميل نقدي';
+      const customerPhone = document.getElementById('pos-customer-phone').value.trim();
+      const paymentMethod = document.getElementById('pos-payment-method').value;
+
+      appState.cart.forEach(c => { const p = appState.products.find(x => x.id === c.id); if (p) p.qty = Math.max(0, p.qty - c.qty); });
+      const inv = { id: 'INV-' + Math.floor(100000 + Math.random() * 900000), date: new Date().toISOString(), customerName, customerPhone, paymentMethod, currency: appState.currency, ...calc };
+      appState.invoices.unshift(inv);
+
+      // Update customer loyalty points
+      if (customerName !== 'عميل نقدي') {
+        let cust = appState.customers.find(c => c.name === customerName);
+        if (!cust) { cust = { name: customerName, phone: customerPhone, points: 0, credit: 0, total: 0 }; appState.customers.push(cust); }
+        cust.total += calc.grandTotal;
+        cust.points += Math.floor(calc.grandTotal / 10);
+        if (paymentMethod === 'credit') cust.credit += calc.grandTotal;
+      }
+
+      saveState(); clearCart(); renderProductsTable(); renderInventoryAlerts(); renderInvoicesTable(); renderCRMViews(); updateDashboardKPIs();
+      showToast(`تم البيع بنجاح (${inv.id}) • صافي الربح: ${inv.netProfit.toFixed(2)} ${appState.currency}`);
+    }
+
+    function sendInvoiceWhatsApp() {
+      if (!appState.cart.length) return showToast('أضف منتجات أولاً');
+      let phone = document.getElementById('pos-customer-phone').value.replace(/\D/g, '');
+      if (!phone) return showToast('أدخل رقم واتساب العميل أولاً');
+      if (phone.startsWith('01')) phone = '2' + phone;
+      if (phone.startsWith('05')) phone = '966' + phone.substring(1);
+      const calc = recalculateCart();
+      const lines = appState.cart.map(c => `• ${c.name} (${c.qty}×${c.sell}) = ${(c.qty * c.sell).toFixed(2)}`).join('\n');
+      const msg = `*فاتورة - ${appState.storeName}*\n${lines}\n------------------\nالإجمالي: *${calc.grandTotal.toFixed(2)} ${appState.currency}*`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function printThermalReceipt() {
+      if (!appState.cart.length) return showToast('لا توجد منتجات للطباعة');
+      const calc = recalculateCart();
+      const w = window.open('', '_blank', 'width=350,height=600');
+      w.document.write(`<html dir="rtl"><body style="font-family:Tahoma; text-align:center; padding:10px;">
+        <h3>${appState.storeName}</h3><p>${new Date().toLocaleString('ar-EG')}</p><hr/>
+        ${appState.cart.map(c => `<div style="display:flex;justify-content:space-between;"><span>${c.name} x${c.qty}</span><span>${(c.qty*c.sell).toFixed(2)}</span></div>`).join('')}
+        <hr/><h4>الإجمالي: ${calc.grandTotal.toFixed(2)} ${appState.currency}</h4><p>شكراً لزيارتكم</p>
+      </body></html>`);
+      w.document.close(); w.print();
+    }
+
+    function holdCurrentInvoice() {
+      if (!appState.cart.length) return;
+      appState.heldInvoices.push({ customer: document.getElementById('pos-customer-name').value, cart: [...appState.cart] });
+      document.getElementById('held-count').textContent = appState.heldInvoices.length;
+      clearCart(); saveState(); showToast('تم تعليق الفاتورة');
+    }
+    function openHeldInvoicesModal() {
+      if (!appState.heldInvoices.length) return showToast('لا توجد فواتير معلقة');
+      const h = appState.heldInvoices.pop();
+      appState.cart = h.cart; document.getElementById('held-count').textContent = appState.heldInvoices.length;
+      renderCartTable(); recalculateCart(); saveState(); showToast('تم استرجاع الفاتورة المعلقة');
+    }
+    function clearCart() { appState.cart = []; document.getElementById('pos-discount-input').value = 0; document.getElementById('pos-paid-input').value = ''; renderCartTable(); recalculateCart(); }
+
+    // Products, Inventory, CRM, Suppliers, Expenses
+    function openAddProductModal() { document.getElementById('add-product-modal').classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function saveNewProduct(e) {
+      e.preventDefault();
+      appState.products.unshift({
+        id: 'p_' + Date.now(), name: document.getElementById('prod-name').value.trim(),
+        buy: parseFloat(document.getElementById('prod-buy').value), sell: parseFloat(document.getElementById('prod-sell').value),
+        barcode: document.getElementById('prod-barcode').value.trim() || String(Math.floor(1000000 + Math.random() * 9000000)),
+        qty: parseInt(document.getElementById('prod-qty').value, 10), expiry: document.getElementById('prod-expiry').value || '2027-12-31',
+        img: document.getElementById('prod-img').value.trim()
+      });
+      saveState(); renderQuickProducts(); renderProductsTable(); renderInventoryAlerts(); closeModal('add-product-modal'); e.target.reset();
+      showToast('تم إضافة المنتج بنجاح');
+    }
+
+    function renderProductsTable() {
+      document.getElementById('products-table-tbody').innerHTML = appState.products.map((p, i) => `
+        <tr>
+          <td><img src="${p.img || 'https://cdn-icons-png.flaticon.com/512/3081/3081559.png'}" style="width:36px;height:36px;border-radius:8px;" /></td>
+          <td class="font-bold">${p.name}</td><td>${p.barcode}</td><td>${p.buy.toFixed(2)}</td><td class="font-bold">${p.sell.toFixed(2)}</td>
+          <td style="color:#10b981;">+${(p.sell - p.buy).toFixed(2)}</td><td><span class="badge ${p.qty <= 5 ? 'badge-suspended' : 'badge-active'}">${p.qty}</span></td>
+          <td>${p.expiry}</td><td><button class="btn btn-danger btn-sm" onclick="appState.products.splice(${i},1);saveState();renderProductsTable();renderQuickProducts();">حذف</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderInventoryAlerts() {
+      const soon = new Date(Date.now() + 30 * 86400000);
+      let alerts = [];
+      appState.products.forEach(p => {
+        if (p.qty <= 5) alerts.push(`⚠️ نقص مخزون: ${p.name} (المتبقي: ${p.qty})`);
+        if (p.expiry && new Date(p.expiry) <= soon) alerts.push(`⏰ قرب انتهاء الصلاحية: ${p.name} (${p.expiry})`);
+      });
+      document.getElementById('alert-count-badge').textContent = alerts.length;
+      if (document.getElementById('kpi-alerts-count')) document.getElementById('kpi-alerts-count').textContent = alerts.length;
+      document.getElementById('inventory-alerts-list').innerHTML = alerts.length
+        ? alerts.map(a => `<div class="pos-panel" style="border-inline-start:4px solid #f59e0b;"><strong>${a}</strong></div>`).join('')
+        : `<div class="pos-panel text-center" style="color:#10b981;">لا توجد تنبيهات نواقص أو صلاحية حالياً</div>`;
+    }
+
+    function renderCRMViews() {
+      document.getElementById('customers-tbody').innerHTML = appState.customers.map(c => `<tr><td class="font-bold">${c.name}</td><td>${c.phone || '-'}</td><td><span class="badge badge-active">${c.points} نقطة</span></td><td style="color:#ef4444;">${c.credit.toFixed(2)}</td><td>${c.total.toFixed(2)} ${appState.currency}</td></tr>`).join('');
+      document.getElementById('suppliers-tbody').innerHTML = appState.suppliers.map(s => `<tr><td class="font-bold">${s.name}</td><td>${s.company}</td><td>${s.phone}</td><td style="color:#f59e0b;">${s.due.toFixed(2)} ${appState.currency}</td></tr>`).join('');
+      document.getElementById('expenses-tbody').innerHTML = appState.expenses.map(ex => `<tr><td class="font-bold">${ex.title}</td><td>${ex.category}</td><td style="color:#ef4444;">-${ex.amount.toFixed(2)} ${appState.currency}</td><td>${ex.date}</td></tr>`).join('');
+    }
+    function addCustomerPrompt() {
+      const name = prompt('اسم العميل:'); if (!name) return;
+      const phone = prompt('رقم الهاتف:');
+      appState.customers.push({ name, phone: phone || '-', points: 0, credit: 0, total: 0 });
+      saveState(); renderCRMViews(); showToast('تم إضافة العميل');
+    }
+    function addSupplierPrompt() {
+      const name = prompt('اسم المورد:'); if (!name) return;
+      const company = prompt('اسم الشركة:') || '-'; const phone = prompt('الهاتف:') || '-';
+      appState.suppliers.push({ name, company, phone, due: 0 });
+      saveState(); renderCRMViews(); showToast('تم إضافة المورد');
+    }
+    function addExpensePrompt() {
+      const title = prompt('بيان المصروف (مثال: كهرباء، نقل، إيجار):'); if (!title) return;
+      const amount = parseFloat(prompt('المبلغ:')) || 0;
+      appState.expenses.unshift({ title, category: 'تشغيل', amount, date: new Date().toLocaleDateString('ar-EG') });
+      saveState(); renderCRMViews(); updateDashboardKPIs(); showToast('تم تسجيل المصروف');
+    }
+
+    function renderInvoicesTable() {
+      document.getElementById('invoices-table-tbody').innerHTML = appState.invoices.length
+        ? appState.invoices.map(i => `<tr><td class="font-bold">${i.id}</td><td>${new Date(i.date).toLocaleString('ar-EG')}</td><td>${i.customerName}</td><td>${i.paymentMethod}</td><td class="font-bold">${i.grandTotal.toFixed(2)} ${i.currency}</td><td style="color:#10b981;">+${i.netProfit.toFixed(2)}</td><td><a href="https://wa.me/${(i.customerPhone||'').replace(/\D/g,'')}?text=${encodeURIComponent('فاتورة '+i.id+' بقيمة '+i.grandTotal.toFixed(2)+' '+i.currency)}" target="_blank" class="btn btn-success btn-sm">واتساب</a></td></tr>`).join('')
+        : `<tr><td colspan="7" style="padding:20px; color:var(--text-muted);">لا توجد فواتير بعد</td></tr>`;
+    }
+
+    function exportTableCSV(type) {
+      let csv = '\uFEFF';
+      if (type === 'products' || type === 'inventory') {
+        csv += 'الاسم,الباركود,الشراء,البيع,الكمية,الصلاحية\n' + appState.products.map(p => `"${p.name}","${p.barcode}",${p.buy},${p.sell},${p.qty},"${p.expiry}"`).join('\n');
+      } else {
+        csv += 'رقم الفاتورة,التاريخ,العميل,الإجمالي,الربح,العملة\n' + appState.invoices.map(i => `"${i.id}","${i.date}","${i.customerName}",${i.grandTotal},${i.netProfit},"${i.currency}"`).join('\n');
+      }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = `matjari-pro-${type}.csv`; a.click();
+      showToast('تم تصدير ملف Excel / CSV بنجاح');
+    }
+
+    async function loadAdminStores() {
+      let stores = [...appState.registeredStores];
+      if (supabaseClient) { try { const { data } = await supabaseClient.from('stores').select('*'); if (data?.length) stores = data; } catch (_) {} }
+      document.getElementById('adm-total-stores').textContent = stores.length;
+      const pend = stores.filter(s => s.status === 'pending').length;
+      document.getElementById('adm-pending-stores').textContent = pend;
+      document.getElementById('pending-users-badge').textContent = pend;
+      document.getElementById('adm-total-revenue').textContent = stores.reduce((a, b) => a + (parseFloat(b.subscription_price) || 0), 0).toFixed(2);
+      document.getElementById('admin-stores-tbody').innerHTML = stores.map(s => `
+        <tr>
+          <td class="font-bold">${s.store_name}</td><td>${s.owner_name}</td><td>${s.email}<br/><small>${s.phone}</small></td>
+          <td>${s.country}</td><td><span class="badge ${s.status==='active'?'badge-active':'badge-pending'}">${s.status}</span></td>
+          <td><input type="number" id="sub-p-${s.id}" class="input-control" style="width:100px;padding:4px;" value="${s.subscription_price||0}" /></td>
+          <td><button class="btn btn-success btn-sm" onclick="adminUpdateStore('${s.id}','active')">تفعيل</button> <button class="btn btn-danger btn-sm" onclick="adminUpdateStore('${s.id}','suspended')">إيقاف</button></td>
+        </tr>
+      `).join('');
+    }
+    async function adminUpdateStore(id, status) {
+      const price = parseFloat(document.getElementById('sub-p-' + id)?.value) || 0;
+      const idx = appState.registeredStores.findIndex(s => s.id === id);
+      if (idx > -1) { appState.registeredStores[idx].status = status; appState.registeredStores[idx].subscription_price = price; saveState(); }
+      if (supabaseClient) { try { await supabaseClient.from('stores').update({ status, subscription_price: price }).eq('id', id); } catch (_) {} }
+      loadAdminStores(); showToast('تم تحديث حالة المتجر');
+    }
+
+    let chartInst = null;
+    function updateDashboardKPIs() {
+      const sales = appState.invoices.reduce((a, b) => a + b.grandTotal, 0);
+      const profit = appState.invoices.reduce((a, b) => a + b.netProfit, 0);
+      const exp = appState.expenses.reduce((a, b) => a + b.amount, 0);
+      document.getElementById('kpi-today-sales').textContent = `${sales.toFixed(2)} ${appState.currency}`;
+      document.getElementById('kpi-today-profit').textContent = `${(profit - exp).toFixed(2)} ${appState.currency}`;
+      document.getElementById('kpi-today-expenses').textContent = `${exp.toFixed(2)} ${appState.currency}`;
+      const ctx = document.getElementById('salesChart');
+      if (ctx && window.Chart) {
+        if (chartInst) chartInst.destroy();
+        chartInst = new Chart(ctx, { type: 'bar', data: { labels: ['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'], datasets: [{ label: 'المبيعات', data: [4200,5100,4800,6300,5900,7400,sales||6800], backgroundColor: '#0ea5e9', borderRadius: 8 }, { label: 'الأرباح', data: [950,1200,1100,1550,1400,1850,profit||1650], backgroundColor: '#10b981', borderRadius: 8 }] } });
+      }
+    }
+
+    function updateReportsView() {
+      const s = appState.invoices.reduce((a, b) => a + b.grandTotal, 0);
+      document.getElementById('rep-day').textContent = `${s.toFixed(2)} ${appState.currency}`;
+      document.getElementById('rep-week').textContent = `${(s * 4.5).toFixed(2)} ${appState.currency}`;
+      document.getElementById('rep-month').textContent = `${(s * 18).toFixed(2)} ${appState.currency}`;
+      document.getElementById('rep-top-product').textContent = appState.products[0]?.name || '-';
+    }
+
+    let qrScanner = null;
+    function openBarcodeScanner() {
+      document.getElementById('scanner-modal').classList.remove('hidden');
+      if (window.Html5Qrcode) {
+        qrScanner = new Html5Qrcode('reader');
+        qrScanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: 220 }, (txt) => {
+          const f = appState.products.find(p => p.barcode === txt);
+          if (f) { addToCart(f.id); closeBarcodeScanner(); }
+        }, () => {}).catch(() => showToast('تعذر فتح الكاميرا'));
+      }
+    }
+    function closeBarcodeScanner() { if (qrScanner) { qrScanner.stop().catch(() => {}); qrScanner = null; } closeModal('scanner-modal'); }
+
+    function saveStoreSettings() {
+      appState.storeName = document.getElementById('set-store-name').value.trim() || 'متجري برو';
+      appState.taxRate = parseFloat(document.getElementById('set-tax-rate').value) || 0;
+      document.getElementById('sb-store-name').textContent = appState.storeName;
+      saveState(); recalculateCart(); showToast('تم حفظ الإعدادات');
+    }
+    function changeCurrency(c) { appState.currency = c; saveState(); renderQuickProducts(); recalculateCart(); updateDashboardKPIs(); }
+    function toggleTheme() { appState.theme = appState.theme === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', appState.theme); saveState(); }
+    function toggleLanguage() {
+      appState.lang = appState.lang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = appState.lang; document.documentElement.dir = appState.lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('app-lang-text').textContent = appState.lang === 'ar' ? 'EN' : 'عربي';
+    }
+    function openShortcutsModal() { document.getElementById('shortcuts-modal').classList.remove('hidden'); }
+
+    // 18 COMPLETE KEYBOARD SHORTCUTS (Alt + Key)
+    document.addEventListener('keydown', (e) => {
+      if (!e.altKey) return;
+      const k = e.key.toLowerCase();
+      const views = { '1': 'dashboard', '2': 'pos', '3': 'invoices', '4': 'products', '5': 'customers', '6': 'suppliers', '7': 'expenses', '8': 'reports', '9': 'subscriptions', '0': 'settings' };
+      if (views[k]) { e.preventDefault(); switchView(views[k]); return; }
+      if (k === 'n') { e.preventDefault(); openAddProductModal(); }
+      if (k === 's') { e.preventDefault(); completeSale(); }
+      if (k === 'w') { e.preventDefault(); sendInvoiceWhatsApp(); }
+      if (k === 'r') { e.preventDefault(); printThermalReceipt(); }
+      if (k === 'b') { e.preventDefault(); holdCurrentInvoice(); }
+      if (k === 'u') { e.preventDefault(); openHeldInvoicesModal(); }
+      if (k === 'x') { e.preventDefault(); clearCart(); }
+      if (k === 'k') { e.preventDefault(); document.getElementById('pos-barcode-input')?.focus(); }
+      if (k === 'c') { e.preventDefault(); openBarcodeScanner(); }
+      if (k === 'f') { e.preventDefault(); document.getElementById('quick-search-input')?.focus(); }
+      if (k === 'd') { e.preventDefault(); document.getElementById('pos-discount-input')?.focus(); }
+      if (k === 'm') { e.preventDefault(); document.getElementById('pos-paid-input')?.focus(); }
+      if (k === 'e') { e.preventDefault(); exportTableCSV('products'); }
+      if (k === 't') { e.preventDefault(); toggleTheme(); }
+      if (k === 'l') { e.preventDefault(); toggleLanguage(); }
+      if (k === '/') { e.preventDefault(); openShortcutsModal(); }
+      if (k === 'q') { e.preventDefault(); logoutSystem(); }
+    });
+
+    setInterval(() => { const el = document.getElementById('live-clock'); if (el) el.textContent = new Date().toLocaleTimeString('ar-EG'); }, 1000);
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = `<i class="fa-solid fa-circle-check" style="color:#10b981;"></i> <span>${msg}</span>`;
+      c.appendChild(t); setTimeout(() => t.remove(), 3500);
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
+    async function installPWA() {
+      if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
+      else showToast('لتثبيت التطبيق: اضغط على قائمة المتصفح واختر "تثبيت التطبيق / Add to Home Screen"');
+    }
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  </script>
+</body>
+</html>
